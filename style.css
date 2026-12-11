@@ -1,0 +1,327 @@
+/* ===== BASE ===== */
+:root {
+  /* Chengai Fruits Paradise brand colours (from the shop poster) */
+  --primary: #2446b3;      /* blue: header, cart, filters */
+  --primary-dark: #182f7a;
+  --green: #1e6b34;        /* green: prices, footer, badges */
+  --green-dark: #154d25;
+  --orange: #c0182f;       /* button colour: "Paradise" red */
+  --cream: #fdf8e4;
+  --bg: #f8fbf2;
+  --text: #222;
+  --muted: #666;
+  --white: #fff;
+  --radius: 14px;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.hidden { display: none !important; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary { background: var(--orange); color: var(--white); }
+.btn-whatsapp { background: #25d366; color: var(--white); width: 100%; margin-top: 8px; }
+.btn:hover { opacity: 0.9; }
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.logo img {
+  height: 54px;
+  display: block;
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 2px 6px;
+}
+.cart-btn {
+  position: relative;
+  background: var(--white);
+  color: var(--primary);
+  border: none;
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.install-btn {
+  margin-left: auto;
+  margin-right: 10px;
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cart-count {
+  background: var(--orange);
+  margin-left: 4px;
+  color: var(--white);
+  border-radius: 50%;
+  padding: 0 7px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+              url("images/hero.jpg") center / cover;
+  color: var(--white);
+  padding: 40px 20px;
+}
+.hero-text { max-width: 1100px; margin: 0 auto; width: 100%; }
+.hero h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 10px; }
+.hero p { margin-bottom: 18px; }
+
+/* ===== TOOLBAR ===== */
+.toolbar { margin: 24px 0 16px; display: flex; flex-direction: column; gap: 12px; }
+#search {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  font-size: 1rem;
+}
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter {
+  border: 1px solid var(--primary);
+  background: var(--white);
+  color: var(--primary);
+  border-radius: 20px;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.filter.active { background: var(--primary); color: var(--white); }
+
+/* ===== FRUIT GRID ===== */
+.fruit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card img,
+.card .emoji-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.emoji-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  background: #fff7e6;
+}
+.card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; flex: 1; }
+.card h3 { font-size: 1rem; }
+.tamil { color: var(--muted); font-size: 0.85rem; }
+.price { color: var(--green-dark); font-weight: 700; margin: 6px 0 10px; }
+.price small { color: var(--muted); font-weight: 400; }
+.add-btn {
+  margin-top: auto;
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Quantity control (used in cards and cart) */
+.qty {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--orange);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.qty button {
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  width: 34px;
+  height: 34px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.qty span { font-weight: 700; }
+
+/* ===== INFO CARDS ===== */
+.info {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 36px 0;
+  text-align: center;
+}
+.info-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  font-size: 1.6rem;
+}
+.info-card h3 { font-size: 1rem; margin: 6px 0 4px; }
+.info-card p { font-size: 0.9rem; color: var(--muted); }
+
+/* ===== CART DRAWER ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 20;
+}
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  z-index: 30;
+  padding: 16px;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+.cart-drawer.open { transform: translateX(0); }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; }
+
+.cart-items { list-style: none; }
+.cart-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+.cart-item img,
+.cart-item .emoji-img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; font-size: 30px; flex-shrink: 0; }
+.cart-item .details { flex: 1; }
+.cart-item .details p { font-size: 0.85rem; color: var(--muted); }
+.cart-item .qty { width: 104px; margin: 0; }
+.cart-item .qty button { width: 30px; height: 30px; }
+
+.cart-summary p { display: flex; justify-content: space-between; margin: 6px 0; }
+.cart-summary .grand { font-size: 1.15rem; font-weight: 700; border-top: 1px solid #ddd; padding-top: 8px; }
+.cart-summary .hint { display: block; color: var(--orange); font-size: 0.85rem; }
+
+#order-form { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+#order-form input,
+#order-form textarea,
+#order-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.error { color: #c62828; font-size: 0.9rem; min-height: 1em; }
+.empty-msg { text-align: center; color: var(--muted); padding: 24px 0; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--text);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: transform 0.3s ease;
+  z-index: 40;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--green-dark);
+  color: var(--white);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+/* ===== RESPONSIVE: tablet & desktop ===== */
+@media (min-width: 640px) {
+  .fruit-grid { grid-template-columns: repeat(3, 1fr); }
+  .info { grid-template-columns: repeat(3, 1fr); }
+  .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+  #search { max-width: 360px; }
+  .hero h1 { font-size: 2.6rem; }
+}
+@media (min-width: 960px) {
+  .fruit-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ===== HERO BADGES ===== */
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.badge {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.badge.red { background: var(--orange); color: var(--white); }
+
+/* ===== COMBO CARDS ===== */
+.desc { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+.combo-tag {
+  display: inline-block;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+.footer a { color: var(--white); }
+.footer p { margin: 4px 0; }

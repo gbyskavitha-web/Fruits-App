@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chengai Fruits Paradise | Free Home Delivery</title>
+  <meta name="description" content="Chengai Fruits Paradise – fresh fruits with free door delivery in Chengalpattu. Fresh Fruits, Healthy Life!">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- App (PWA) settings: icon, colour, install -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2446b3">
+  <link rel="icon" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chengai Fruits">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo"><img src="images/logo-wide.png" alt="Chengai Fruits Paradise"></div>
+    <button class="install-btn hidden" id="install-btn">⬇ Install App</button>
+    <button class="cart-btn" id="open-cart" aria-label="Open cart">
+      🛒 <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="badges">
+        <span class="badge">100% Fresh</span>
+        <span class="badge">100% Natural</span>
+        <span class="badge red">🚚 FREE Door Delivery</span>
+      </div>
+      <h1>Fresh Fruits,<br>Healthy Life!</h1>
+      <p>⭐ Sunday Special – Pre-booking available · Cash on delivery</p>
+      <a href="#shop" class="btn btn-primary">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- ===== SHOP ===== -->
+  <main id="shop" class="container">
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search fruits... (e.g. apple, மாதுளை)">
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="all">All</button>
+        <button class="filter" data-category="combo">Combo Offers</button>
+        <button class="filter" data-category="everyday">Everyday</button>
+        <button class="filter" data-category="exotic">Exotic</button>
+      </div>
+    </div>
+
+    <!-- JavaScript fills this with fruit cards -->
+    <section class="fruit-grid" id="fruit-list"></section>
+    <p class="empty-msg hidden" id="no-results">No fruits found.</p>
+
+    <section class="info">
+      <div class="info-card">🍎<h3>Freshly Selected</h3><p>Hand-picked fresh fruits every week.</p></div>
+      <div class="info-card">💧<h3>Hygienically Washed</h3><p>Cleaned with care before packing.</p></div>
+      <div class="info-card">📦<h3>Carefully Packed</h3><p>Free door delivery in Chengalpattu.</p></div>
+    </section>
+  </main>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="overlay hidden" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Your cart">
+    <div class="drawer-head">
+      <h2>Your Cart</h2>
+      <button class="close-btn" id="close-cart" aria-label="Close cart">✕</button>
+    </div>
+
+    <ul class="cart-items" id="cart-items"></ul>
+    <p class="empty-msg" id="cart-empty">Your cart is empty.</p>
+
+    <div class="cart-summary" id="cart-summary">
+      <p><span>Items total</span><span>₹<span id="subtotal">0</span></span></p>
+      <p><span>Delivery</span><span id="delivery">₹0</span></p>
+      <p class="grand"><span>Total</span><span>₹<span id="total">0</span></span></p>
+      <p class="hint" id="delivery-hint"></p>
+
+      <!-- Checkout form -->
+      <form id="order-form" novalidate>
+        <h3>Delivery details</h3>
+        <input type="text" id="cust-name" placeholder="Your name *" required>
+        <input type="tel" id="cust-phone" placeholder="Mobile number (10 digits) *" maxlength="10" required>
+        <textarea id="cust-address" rows="3" placeholder="Full address with landmark *" required></textarea>
+        <select id="cust-slot">
+          <option>Sunday Morning (8 AM – 12 PM)</option>
+          <option>Sunday Evening (4 PM – 7 PM)</option>
+        </select>
+        <textarea id="cust-note" rows="2" placeholder="Note (optional)"></textarea>
+        <p class="error" id="form-error"></p>
+        <button type="submit" class="btn btn-whatsapp">Place Order on WhatsApp</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ===== TOAST MESSAGE ===== -->
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <p><strong>Chengai Fruits Paradise</strong> – Fresh Fruits, Healthy Life!</p>
+    <p>📍 Arun Excello Sainthavi Apartment, Park Nenmeli, TKM Road, Chengalpattu – 603002</p>
+    <p>📞 Call / WhatsApp: <a href="tel:9361496379">93614 96379</a> · <a href="tel:8220693356">82206 93356</a></p>
+    <p>© <span id="year"></span> <span class="shop-name-footer">Chengai Fruits Paradise</span></p>
+    <p>Built by Kavitha Purushothaman</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
